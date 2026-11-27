@@ -40,7 +40,7 @@
 
   </style>
   <body>
-    <p class="blink">Taxyear 2025: compare filing MFS versus MFJ for Federal/Ohio.</p>
+    <p class="blink">Taxyear 2026: compare filing MFS versus MFJ for Federal/Ohio.</p>
     <p class="blink">This is not a complete Tax calculation! Use at your own risk. </p>
     <input type="button" name="instructions" value="Click here for instructions" onclick="show_instructions()">
     <input type="button" name="caveats" value="Click here to see caveats/warnings" onclick="show_caveats()">
@@ -443,14 +443,14 @@
       <td class="commentfield3">Educator Expense (<b>Sched 1 line 1)</b>)</td>
       <td class="inputfield center">
         <input id="TaxpayerEdExpense" tabindex="3"
-          title="Taxpayers Educator Expenses (up to $300)"
+          title="Taxpayers Educator Expenses (up to $350)"
           size="6"
           value="0"
           style='text-align:center; vertical-align:middle'>
         </td>
       <td class="inputfield center">
         <input id="SpouseEdExpense" tabindex="3"
-          title="Spouse's Educator Expenses (up to $300)"
+          title="Spouse's Educator Expenses (up to $350)"
           size="6"
           value="0"
           style='text-align:center; vertical-align:middle'>
@@ -459,7 +459,7 @@
       </td>
     </tr>
     <tr>
-      <td class="commentfield3">Federal AGI (<b>1040 line 11</b>)</td>
+      <td class="commentfield3">Federal AGI (<b>1040 line 11a and 11b</b>)</td>
       <td id="TaxpayerFederalAGI" class="commentfield3" style='text-align:center; vertical-align:middle'>      
       0</td>
       <td id="SpouseFederalAGI" class="commentfield3" style='text-align:center; vertical-align:middle'>      
@@ -468,7 +468,7 @@
       0</td>
     </tr>
 	    <tr>
-      <td class="commentfield3">Standard Deduction (<b>1040 line 12</b>)</td>
+      <td class="commentfield3">Standard Deduction (<b>1040 line 12e</b>)</td>
       <td id="TaxpayerSD" class="commentfield3" style='text-align:center; vertical-align:middle'>      
       14600</td>
       <td id="SpouseSD" class="commentfield3" style='text-align:center; vertical-align:middle'>      
@@ -476,6 +476,28 @@
       <td id="JointSD" class="commentfield3" style='text-align:center; vertical-align:middle'>      
       29200</td>
     </tr>
+	
+		    <tr>
+      <td class="commentfield3">Charitable contribution for non-itemizers (<b>1040 line 12f</b>)</td>
+	  
+	  <td class="inputfield center">
+        <input id="TaxpayerCharitable" tabindex="3"
+          title="Taxpayer non-itemizing charitable contribution (up to $1,000)"
+          size="6"
+          value="0"
+          style='text-align:center; vertical-align:middle'>
+        </td>
+      <td class="inputfield center">
+        <input id="SpouseCharitable" tabindex="3"
+          title="Taxpayer non-itemizing charitable contribution (up to $1,000)"
+          size="6"
+          value="0"
+          style='text-align:center; vertical-align:middle'>
+        </td>
+      <td id="JointCharitable" class="commentfield3" style='text-align:center; vertical-align:middle'>    
+      </td>
+    </tr>
+	
     <tr>
       <td class="commentfield3">Retirement Savings Contribution Credit (<b>Sched 3 line 4</b>)</td>
       <td id="TaxpayerRSC" class="commentfield3" style='text-align:center; vertical-align:middle'>      
@@ -486,7 +508,7 @@
       0</td>
     </tr>
     <tr>
-      <td class="commentfield3">QBI Deduction (<b>1040 line 13a</b>)</td>
+      <td class="commentfield3">QBI Deduction (<b>1040 line 13b</b>)</td>
       <td id="TaxpayerQBI" class="commentfield3" style='text-align:center; vertical-align:middle'>      
       0</td>
       <td id="SpouseQBI" class="commentfield3" style='text-align:center; vertical-align:middle'>      
@@ -528,7 +550,7 @@
       </td>
     </tr>
 	<tr>
-      <td class="commentfield3">OB3 Schedule 1-A Deduction (<b>1040 line 13b</b>)</td>
+      <td class="commentfield3">OB3 Schedule 1-A Deduction (<b>1040 line 13a</b>)</td>
       <td id="TaxpayerS1A" class="commentfield3" style='text-align:center; vertical-align:middle'>      
       0</td>
       <td id="SpouseS1A" class="commentfield3" style='text-align:center; vertical-align:middle'>      
@@ -1038,13 +1060,13 @@
       </div>
       
     <script>
-      const MFS_STD_DEDUCTION = 15750; // TY2025
-      const MFJ_STD_DEDUCTION = 31500; // TY2025
-      const STD_DEDUCTION_ADDER=1600; // TY2025
-      const QUAL_DIV_LINE6_MFS=47025 // TY2025 
-      const QUAL_DIV_LINE6_MFJ=94050 // TY2025
-      const QUAL_DIV_LINE13_MFS=291850 // TY2025
-      const QUAL_DIV_LINE13_MFJ=583750 // TY2025 
+      const MFS_STD_DEDUCTION = 16100; // TY2026
+      const MFJ_STD_DEDUCTION = 32200; // TY2026
+      const STD_DEDUCTION_ADDER=1650; // TY2026
+      const QUAL_DIV_LINE6_MFS=49450 // TY2026 
+      const QUAL_DIV_LINE6_MFJ=98900 // TY2026
+      const QUAL_DIV_LINE13_MFS=306850 // TY2026
+      const QUAL_DIV_LINE13_MFJ=613700 // TY2026 
 
       // scheduleD_array holds schedule D lines 15 and 16 for Taxpayer, Spouse and Joint
       var scheduleD_array = [[0,0], [0,0], [0,0]]
@@ -1349,6 +1371,14 @@
         document.getElementById("TaxpayerSD").innerHTML=TaxpayerSD
         document.getElementById("SpouseSD").innerHTML=SpouseSD
         document.getElementById("JointSD").innerHTML=JointSD
+		
+		var TaxPayerCharitable=Math.min(1000,document.getElementById("TaxpayerCharitable").value)
+		document.getElementById("TaxpayerCharitable").value=TaxPayerCharitable
+		var SpouseCharitable=Math.min(1000,document.getElementById("SpouseCharitable").value)
+		document.getElementById("SpouseCharitable").value=SpouseCharitable
+		var JointCharitable=TaxPayerCharitable+SpouseCharitable
+		document.getElementById("JointCharitable").innerHTML=JointCharitable
+		console.log("JointCharitable",JointCharitable)
 
         function figure_age(date) {
           //input=document.getElementById("TaxpayerDOB").value
@@ -1981,9 +2011,19 @@ console.log("diff",diff)
       
       function calculate_cdc_credit() {
 	  // TY2025 
-        const cdc_multiplier = [[0,.35], [15000,.34], [17000,.33], [19000, .32], [21000,.31], [23000,.30],
-                            [25000,.29], [27000,.28], [29000,.27], [31000,.26], [33000,.25], [35000,.24],
-                            [37000,.23], [39000,.22], [41000,.21], [43000,.20]];
+        //const cdc_multiplier = [[0,.35], [15000,.34], [17000,.33], [19000, .32], [21000,.31], [23000,.30],
+        //                    [25000,.29], [27000,.28], [29000,.27], [31000,.26], [33000,.25], [35000,.24],
+        //                    [37000,.23], [39000,.22], [41000,.21], [43000,.20]];
+							 
+        // TY2026
+		const cdc_multiplier = [[0,.50], [15000,.49], [17000,.48], [19000, .47], [21000,.46], [23000,.45],
+                            [25000,.44], [27000,.43], [29000,.42], [31000,.41], [33000,.40], [35000,.39],
+                            [37000,.38], [39000,.37], [41000,.36], [43000,.35],
+							[150000,.34], [154000,.33], [158000,.32], [162000,.31],
+							[166000,.30], [170000,.29], [174000,.28], [178000,.27],
+							[182000,.26], [186000,.25], [190000,.24], [194000,.23],
+							[198000,.22], [202000,.21], [206000,.22]
+							];
         // line* variables in this function represent lines from form 2441
         //console.log(document.getElementById("TaxpayerDependentCDC").value,document.getElementById("SpouseDependentCDC").value)
         var DependentSum = parseInt(document.getElementById("JointDependentCDC").value)
@@ -2042,38 +2082,38 @@ console.log("diff",diff)
         }
         return(cdc_multiplier[array_length-1][1])
       }
-      function fed_tax(flavor,income) { // TY2025
+      function fed_tax(flavor,income) { // TY2026
 	  // https://bradfordtaxinstitute.com/Free_Resources/2025-Federal-Tax-Brackets.aspx
         const RATE1=0.1;
-        const MFS_INCOME2=11925;
-        const MFJ_INCOME2=23850;
-        const MFS_BASE_TAX2=1192.5;
-        const MFJ_BASE_TAX2=2385;
+        const MFS_INCOME2=12400;
+        const MFJ_INCOME2=24800;
+        const MFS_BASE_TAX2=RATE1*MFS_INCOME2;
+        const MFJ_BASE_TAX2=RATE1*MFJ_INCOME2;
         const RATE2=0.12;
-        const MFS_INCOME3=48475;
-        const MFJ_INCOME3=96950;
-        const MFS_BASE_TAX3=5578.5;
-        const MFJ_BASE_TAX3=11157;
+        const MFS_INCOME3=50400;
+        const MFJ_INCOME3=100800;
+		const MFS_BASE_TAX3=RATE2*MFS_INCOME3;
+        const MFJ_BASE_TAX3=RATE2*MFJ_INCOME3;
         const RATE3=0.22;
-        const MFS_INCOME4=103350;
-        const MFJ_INCOME4=206700;
-        const MFS_BASE_TAX4=17651;
-        const MFJ_BASE_TAX4=35302;
+        const MFS_INCOME4=105700;
+        const MFJ_INCOME4=211400;
+		const MFS_BASE_TAX4=RATE3*MFS_INCOME4;
+        const MFJ_BASE_TAX4=RATE3*MFJ_INCOME4;
         const RATE4=0.24;
-        const MFS_INCOME5=197300;
-        const MFJ_INCOME5=394600;
-        const MFS_BASE_TAX5=40199;
-        const MFJ_BASE_TAX5=80398;
+        const MFS_INCOME5=201776;
+        const MFJ_INCOME5=403551;
+		const MFS_BASE_TAX5=RATE4*MFS_INCOME5;
+        const MFJ_BASE_TAX5=RATE4*MFJ_INCOME5;
         const RATE5=0.32;
-        const MFS_INCOME6=250525;
-        const MFJ_INCOME6=501050;
-        const MFS_BASE_TAX6=57231;
-        const MFJ_BASE_TAX6=114462;
+        const MFS_INCOME6=256225;
+        const MFJ_INCOME6=512450;
+		const MFS_BASE_TAX6=RATE5*MFS_INCOME6;
+        const MFJ_BASE_TAX6=RATE5*MFJ_INCOME6;
         const RATE6=0.35;
-        const MFS_INCOME7=375800;
-        const MFJ_INCOME7=751600;
-        const MFS_BASE_TAX7=101077.25;
-        const MFJ_BASE_TAX7=202154.5;
+        const MFS_INCOME7=384350;
+        const MFJ_INCOME7=768700;
+		const MFS_BASE_TAX7=RATE6*MFS_INCOME7;
+        const MFJ_BASE_TAX7=RATE6*MFJ_INCOME7;
         const RATE7=0.37;
         
         if (flavor == "mfs" ) {
@@ -2304,16 +2344,19 @@ console.log("diff",diff)
         document.getElementById("TaxpayerFedIncome").innerHTML=Math.max(0,Math.round(parseInt(document.getElementById("TaxpayerFederalAGI").innerHTML) 
 		 - parseInt(document.getElementById("TaxpayerS1A").innerHTML)
          - parseInt(document.getElementById("TaxpayerQBI").innerHTML)
-         - parseInt(document.getElementById("TaxpayerSD").innerHTML)));
+         - parseInt(document.getElementById("TaxpayerSD").innerHTML)
+		 - parseInt(document.getElementById("TaxpayerCharitable").value)));
         document.getElementById("SpouseFedIncome").innerHTML=Math.max(0,Math.round(parseInt(document.getElementById("SpouseFederalAGI").innerHTML) 
          - parseInt(document.getElementById("SpouseS1A").innerHTML)
 		 - parseInt(document.getElementById("SpouseQBI").innerHTML)
-         - parseInt(document.getElementById("SpouseSD").innerHTML)));
+         - parseInt(document.getElementById("SpouseSD").innerHTML)
+		 - parseInt(document.getElementById("SpouseCharitable").value)));
          
          document.getElementById("JointFedIncome").innerHTML=Math.max(0,Math.round(parseInt(document.getElementById("JointFederalAGI").innerHTML) 
          - parseInt(document.getElementById("JointS1A").innerHTML)
 		 - parseInt(document.getElementById("JointQBI").innerHTML)
-         - parseInt(document.getElementById("JointSD").innerHTML)));
+         - parseInt(document.getElementById("JointSD").innerHTML)
+		 - parseInt(document.getElementById("JointCharitable").innerHTML)));
          JointFederalAGI=parseInt(document.getElementById("JointFederalAGI").innerHTML)
          JointQBI=parseInt(document.getElementById("JointQBI").innerHTML)
          JointSD=parseInt(document.getElementById("JointSD").innerHTML)
@@ -2475,9 +2518,9 @@ console.log("diff",diff)
       }
       function limit_ed_expense_to_300() {
         var taxpayer_ed_expense = parseInt(document.getElementById("TaxpayerEdExpense").value);
-		document.getElementById("TaxpayerEdExpense").value=Math.min(300, taxpayer_ed_expense);
+		document.getElementById("TaxpayerEdExpense").value=Math.min(350, taxpayer_ed_expense);
 		var spouse_ed_expense = parseInt(document.getElementById("SpouseEdExpense").value);
-		document.getElementById("SpouseEdExpense").value=Math.min(300, spouse_ed_expense);
+		document.getElementById("SpouseEdExpense").value=Math.min(350, spouse_ed_expense);
       }
 	  
       function populate_social_security_mfs() {
@@ -4018,8 +4061,9 @@ const eitc_array = [
 [68550,0,0,0,0,0,0,0,32],
 [68600,0,0,0,0,0,0,0,21],
 [68650,0,0,0,0,0,0,0,11],
-[68700,0,0,0,0,0,0,0,0]
+[68700,0,0,0,0,0,0,0,]
 ]
+
 
 
     </script>
