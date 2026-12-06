@@ -1569,10 +1569,10 @@ console.log("diff",diff)
         function figure_oh_tax(income) { //TY2024
           //console.log("income",income)
           if (income <= 26050) { return 0 }
-          else if (income <= 100000) {return (342 + 0.0275*(income-26050))}
+          else return (332 + 0.0275*(income-26050))
           // else if (income <= 115300) {return (2394.32 + 0.03688*(income-100000))}
           // else {return (2958.58 + 0.0375*(income-115300))}
-		  else {return (2394.32 + 0.03125*(income-100000))}
+		  // else {return (2394.32 + 0.03125*(income-100000))}
         }
 
       }
